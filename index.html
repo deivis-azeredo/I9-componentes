@@ -40,13 +40,20 @@
       font-family: 'Rajdhani', sans-serif;
     }
 
-    /* Fundo tecnológico radial complexo fiel à imagem */
+    /* Fundo tecnológico com a imagem fundo.png */
     .tech-bg {
+      background-color: #010918;
+    }
+
+    .tech-bg::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background:
-        radial-gradient(circle at 24% 48%, rgba(0, 180, 255, 0.42) 0%, rgba(0, 82, 180, 0.18) 34%, transparent 62%),
-        radial-gradient(circle at 86% 52%, rgba(0, 150, 255, 0.36) 0%, transparent 50%),
-        radial-gradient(circle at 50% 0%, rgba(0, 110, 230, 0.45) 0%, transparent 65%),
-        linear-gradient(135deg, #010918 0%, #032668 45%, #004bb5 78%, #021436 100%);
+        linear-gradient(135deg, rgba(1, 9, 24, 0.55) 0%, rgba(3, 38, 104, 0.22) 50%, rgba(2, 20, 54, 0.6) 100%),
+        url('fundo.png') center center / cover no-repeat;
     }
 
     /* Piso reflexivo inferior */
@@ -587,7 +594,7 @@
       <!-- COLUNA DIREITA (7 cols): LOGO, SLOGAN, FORMULÁRIO E VITRINE -->
       <div class="lg:col-span-7 flex flex-col justify-between space-y-5 order-2 lg:order-2">
         
-        <!-- 3. CABEÇALHO / MARCA (19 COMPONENTES DISTRIBUIDORA) -->
+        <!-- 3. CABEÇALHO / MARCA (I9 COMPONENTES DISTRIBUIDORA) -->
         <header class="flex flex-col items-center lg:items-end text-center lg:text-right">
           <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 relative">
             <!-- Emblema "19" com órbita e engrenagem -->
@@ -625,7 +632,7 @@
                   fill="#f8fafc"
                   stroke="#0f172a"
                   stroke-width="2"
-                >1</text>
+                >I</text>
                 <!-- Número 9 (Azul Elétrico) -->
                 <text
                   x="76"
@@ -830,7 +837,7 @@
 
       <!-- Botão WhatsApp Estilo Balão Verde Brilhante -->
       <a
-        href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20da%2019%20Componentes%20Distribuidora."
+        href="https://wa.me/5521995871966?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20da%2019%20Componentes%20Distribuidora."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chame aqui no WhatsApp"
@@ -1205,6 +1212,14 @@
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const nome = document.getElementById('input-nome').value.trim();
+        const email = document.getElementById('input-email').value.trim();
+        const mensagem = document.getElementById('input-mensagem').value.trim();
+
+        const texto =
+          'Olá! Meu nome é ' + nome + '.\n' +
+          'E-mail: ' + email + '\n' +
+          'Mensagem: ' + mensagem;
+        window.open('https://wa.me/5521995871966?text=' + encodeURIComponent(texto), '_blank', 'noopener');
 
         feedback.textContent = `Obrigado, ${nome || 'cliente'}! Recebemos seu contato.`;
         feedback.classList.remove('opacity-0');
